@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  # 1. Database: PostGIS (PostgreSQL + GIS)
+  db:
+    image: postgis/postgis:latest
+    container_name: qgisk2_db
+    environment:
+      POSTGRES_DB: qgisk2
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: qgisk2@@
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  # 2. Backend: Golang
+  backend:
+    build: ./backend
+    container_name: qgisk2_backend
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./backend:/app
+    depends_on:
+      - db
+
+  # 3. Frontend: React JS
+  frontend:
+    build: ./frontend
+    container_name: qgisk2_frontend
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    stdin_open: true # Supaya React bisa jalan di mode interaktif
+
+volumes:
+  pgdata:

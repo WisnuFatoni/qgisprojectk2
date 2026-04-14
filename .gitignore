@@ -1,0 +1,6 @@
+# Folder library yang berat
+frontend/node_modules/
+frontend/dist/
+
+# File rahasia
+.env
